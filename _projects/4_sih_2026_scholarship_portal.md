@@ -7,7 +7,7 @@ category: web apps
 github: https://github.com/MohitCRM/SIH-2026
 ---
 
-A team submission to **Smart India Hackathon 2026**, built in person by a team of three. Results are not out yet.
+A team submission to **Smart India Hackathon 2026**, built in person by a team of six. Results are not out yet.
 
 **Problem statement 26239:** AI-Enabled Scholarship and Fellowship Management System for Scheduled Tribes, set by the Ministry of Tribal Affairs under the Smart Education theme.
 
