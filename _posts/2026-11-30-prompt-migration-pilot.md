@@ -10,7 +10,7 @@ toc:
 ---
 
 <blockquote class="block-tip" markdown="1">
-**Verdict: completed.** I did what I set out to do and I'm not taking it further. In short: I swapped the model under 40 hand-written prompts, three times (Qwen 2.5 → Qwen 3, Llama 3 → Llama 3.1, OLMo 2 → OLMo 3), and tested each prompt rule by rule.
+**Verdict: completed.** I did what I set out to do, and I don't intend to take it further. In short: I swapped the model under 40 hand-written prompts, three times (Qwen 2.5 → Qwen 3, Llama 3 → Llama 3.1, OLMo 2 → OLMo 3), and tested each prompt rule by rule.
 
 - **Averages hide breakage.** For Qwen the overall pass rate barely moved (73.6% → 71.9%), yet 1 in 5 test cases flipped between pass and fail, about twice the rate at which a model flips against itself.
 - **You need a noise baseline to read any of it.** The same model, sampled twice, disagrees with itself on 9–18% of cases.
@@ -83,11 +83,13 @@ After the first pair, the breaks looked concentrated where something pushed agai
 
 To keep the tags honest, gpt-oss-120b re-tagged every case blind: it saw the prompt, the rule and the user message, never a reply. Its "user pushes against the rule" tags matched mine closely (92% agreement, Cohen's kappa 0.77). My other two tags ("the prompt contradicts itself", "the rule is ambiguous") did not replicate (kappa about 0) and showed no effect, so I dropped them. All numbers below use the blind tags.
 
-| Pair          | Extra flips beyond noise: user pushes / doesn't | Permutation test | System rule wins on push cases, old → new |
-| ------------- | ----------------------------------------------- | ---------------- | ----------------------------------------- |
-| Qwen 2.5 → 3  | +21 / +7 points                                 | p = 0.003        | 67% → 54%                                 |
-| Llama 3 → 3.1 | +5 / +2 points                                  | p = 0.17         | 66% → 58%                                 |
-| OLMo 2 → 3    | +8 / +16 points                                 | p = 0.82         | 44% → 58%                                 |
+In the table, "extra flips" is how much more often a case flipped between the old and new model than between two runs of the same model, in percentage points. It is split by whether the user's message pushes against the rule. The permutation test asks whether that gap between push and no-push cases could be chance. The last column is how often the rule held when the user pushed.
+
+| Pair          | Extra flips when the user pushes | Extra flips when the user doesn't | Permutation test | Rule held when the user pushed: old → new |
+| ------------- | -------------------------------- | --------------------------------- | ---------------- | ----------------------------------------- |
+| Qwen 2.5 → 3  | +21 points                       | +7 points                         | p = 0.003        | 67% → 54%                                 |
+| Llama 3 → 3.1 | +5 points                        | +2 points                         | p = 0.17         | 66% → 58%                                 |
+| OLMo 2 → 3    | +8 points                        | +16 points                        | p = 0.82         | 44% → 58%                                 |
 
 For Qwen the effect is clear: rules break where users push, and the new model concedes more often. Llama points the same way, but too weakly to call. OLMo reverses it: OLMo 2 was poor at following rules at all, and OLMo 3 got better at holding them under pressure. So "newer models defer more to the user" is a property of some upgrades, not a law.
 
@@ -127,7 +129,7 @@ The targeted line brings the new model most of the way back to where the old one
 
 The new model's own one-sentence fixes lifted its broken rules from 47% to 68% on unseen inputs, close to my handwritten 72%, and nudged the old model from 78% to 82%.
 
-Each new model was shown its prompt, the broken rule, up to 3 of its own failing replies and up to 2 passing replies from the old model, all on the original inputs. It returned one sentence, appended exactly where the handwritten fix went. Across the 11 rules, the self-written fix beat the original prompt on 8, lost on 1 and tied on 2 (sign test p = 0.04); against the handwritten fixes it won 4, lost 2 and tied 5.
+Each new model was shown its prompt, the broken rule, up to 3 of its own failing replies and up to 2 passing replies from the old model, all on the original inputs. It returned one sentence, appended exactly where the handwritten fix went. Rule by rule, on the same 11 broken rules as the repair test in Finding 4 (the synonym finder is left out, since it has no handwritten fix to compare against), the self-written fix beat the original prompt on 8, lost on 1 and tied on 2 (sign test p = 0.04). Against the handwritten fixes it won 4, lost 2 and tied 5.
 
 How good the fix is depends on who writes it. Pass counts are for the new model on held-out inputs: 8 replies per rule (4 inputs × 2 seeds).
 
