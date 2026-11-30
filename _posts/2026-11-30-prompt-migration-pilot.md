@@ -3,14 +3,14 @@ layout: post
 title: When the model changes, which rules break?
 date: 2026-11-30 16:00:00+0530
 description: A three-family pilot on prompt migration. Swapping the model under 40 prompts changed far more behaviour than the average score showed, and one clarifying sentence fixed most of the rules that broke.
-tags: prompt-migration llms
+tags: completed prompt-migration llms
 related_posts: false
 toc:
   sidebar: left
 ---
 
 <blockquote class="block-tip" markdown="1">
-**TL;DR.** I swapped the model under 40 hand-written prompts, three times (Qwen 2.5 → Qwen 3, Llama 3 → Llama 3.1, OLMo 2 → OLMo 3), and tested each prompt rule by rule.
+**Verdict: completed.** I did what I set out to do and I'm not taking it further. In short: I swapped the model under 40 hand-written prompts, three times (Qwen 2.5 → Qwen 3, Llama 3 → Llama 3.1, OLMo 2 → OLMo 3), and tested each prompt rule by rule.
 
 - **Averages hide breakage.** For Qwen the overall pass rate barely moved (73.6% → 71.9%), yet 1 in 5 test cases flipped between pass and fail, about twice the rate at which a model flips against itself.
 - **You need a noise baseline to read any of it.** The same model, sampled twice, disagrees with itself on 9–18% of cases.
@@ -155,7 +155,7 @@ Qwen 3's fixes matched or beat mine: for the pronunciation helper it wrote "Do n
 - **Hindsight caught once.** Two of my hand tags were chosen after seeing breaks; the blind re-tagging exposed that. I kept only what replicated.
 - **One break without a handwritten fix.** The synonym finder's break on OLMo surfaced only once OLMo's last runs were judged, after the repair test had run, so only a self-written fix was tested, and it did not help (3 → 2 of 8).
 
-Next: try a stronger repairer (for example gpt-oss-120b writing the fixes for every pair), run repair on every rule that changed between versions rather than only the robust breaks, and repeat on larger hosted models and on agent configs (tool descriptions, skills).
+If someone wants to take this further: try a stronger repairer (for example gpt-oss-120b writing the fixes for every pair), run repair on every rule that changed between versions rather than only the robust breaks, and repeat on larger hosted models and on agent configs (tool descriptions, skills).
 
 ## Methods appendix
 
