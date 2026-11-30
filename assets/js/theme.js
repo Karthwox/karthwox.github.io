@@ -341,3 +341,30 @@ document.addEventListener("DOMContentLoaded", () => {
     img.alt = "Photo of Karthik Annadurai";
   });
 });
+
+// Contents sidebar: at the very bottom of a post the last headings can't reach the top of the
+// screen, so tocbot keeps an earlier section highlighted. Highlight the last section there instead.
+(() => {
+  const highlightLastAtBottom = () => {
+    const toc = document.getElementById("toc-sidebar");
+    if (!toc) return;
+    const links = toc.querySelectorAll(".toc-link");
+    if (!links.length) return;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (!atBottom) return;
+    toc.querySelectorAll(".is-active-link").forEach((el) => el.classList.remove("is-active-link"));
+    toc.querySelectorAll(".is-active-li").forEach((el) => el.classList.remove("is-active-li"));
+    const last = links[links.length - 1];
+    last.classList.add("is-active-link");
+    if (last.parentElement) last.parentElement.classList.add("is-active-li");
+  };
+  let timer;
+  window.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(timer);
+      timer = setTimeout(highlightLastAtBottom, 120);
+    },
+    { passive: true }
+  );
+})();

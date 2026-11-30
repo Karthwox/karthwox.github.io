@@ -203,6 +203,12 @@ kbd {
   font-size: 0.78rem;
 }
 
+/* the theme puts posts with tables in a scrolling box, which stops the first block's top margin
+   from merging with the header's; drop it so every post starts the same distance below its title */
+#markdown-content > :first-child {
+  margin-top: 0;
+}
+
 /* ---------- home: hero ---------- */
 .post-header:has(.desc) {
   padding: 3.5rem 0 2.25rem;
