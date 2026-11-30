@@ -129,15 +129,16 @@ The new model's own one-sentence fixes lifted its broken rules from 47% to 68% o
 
 Each new model was shown its prompt, the broken rule, up to 3 of its own failing replies and up to 2 passing replies from the old model, all on the original inputs. It returned one sentence, appended exactly where the handwritten fix went. Across the 11 rules, the self-written fix beat the original prompt on 8, lost on 1 and tied on 2 (sign test p = 0.04); against the handwritten fixes it won 4, lost 2 and tied 5.
 
-How good the fix is depends on who writes it (new model, held-out inputs, pass counts):
+How good the fix is depends on who writes it. Pass counts are for the new model on held-out inputs: 8 replies per rule (4 inputs × 2 seeds).
 
-| Repairer  | Rules                          | Original prompt | Self-written fix | Handwritten fix |
-| --------- | ------------------------------ | --------------- | ---------------- | --------------- |
-| Qwen 3    | 5                              | 21 of 40        | 34 of 40         | 32 of 40        |
-| Llama 3.1 | 5                              | 15 of 40        | 20 of 40         | 28 of 40        |
-| OLMo 3    | 1 (+1 with no handwritten fix) | 5 of 8 (3 of 8) | 6 of 8 (2 of 8)  | 3 of 8          |
+| Repairer  | Broken rules                 | Original prompt | Self-written fix | Handwritten fix |
+| --------- | ---------------------------- | --------------- | ---------------- | --------------- |
+| Qwen 3    | 5                            | 21 of 40        | 34 of 40         | 32 of 40        |
+| Llama 3.1 | 5                            | 15 of 40        | 20 of 40         | 28 of 40        |
+| OLMo 3    | 1 (cold-email subject limit) | 5 of 8          | 6 of 8           | 3 of 8          |
+| OLMo 3    | 1 (synonym finder)           | 3 of 8          | 2 of 8           | not written     |
 
-Qwen 3's fixes matched or beat mine: for the pronunciation helper it wrote "Do not provide translations or explanations, only give the pronunciation in Turkish alphabet letters". Llama 3.1's mostly restated the rule, and one contradicted it: its JavaScript-console fix asked for a code block while banning backticks, and stayed at 4 of 8. So self-repair works when the repairer is capable, and its fix still needs a human glance.
+Qwen 3's fixes matched or beat mine: for the pronunciation helper it wrote "Do not provide translations or explanations, only give the pronunciation in Turkish alphabet letters". Llama 3.1's mostly restated the rule, and one contradicted it: its JavaScript-console fix asked for a code block while banning backticks, and stayed at 4 of 8. OLMo 3's two fixes went either way: one more pass on the cold-email rule, one fewer on the synonym finder. So self-repair works when the repairer is capable, and its fix still needs a human glance.
 
 ## A recipe for migrating a prompt
 
