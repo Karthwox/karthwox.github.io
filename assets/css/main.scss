@@ -984,6 +984,26 @@ footer {
   }
 }
 
+@media (max-width: 575.98px) {
+  /* wide tables in posts scroll sideways instead of being squeezed or cut off */
+  #markdown-content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.85rem;
+  }
+  #markdown-content th,
+  #markdown-content td {
+    min-width: 6.5rem;
+    padding: 0.45rem 0.6rem;
+    vertical-align: top;
+  }
+  /* the fifth column of a five-column table is usually a description: give it room */
+  #markdown-content tr > :nth-child(5):last-child {
+    min-width: 13rem;
+  }
+}
+
 /* touch screens have no keyboard shortcut: label the search button plainly */
 @media (hover: none) {
   #search-toggle .nav-link {
