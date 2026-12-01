@@ -746,6 +746,13 @@ footer {
   font-size: 0.78rem;
   color: var(--kp-muted);
 }
+.kp-cv-summary {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--kp-ink);
+  max-width: 62ch;
+  margin: 1.25rem 0 0;
+}
 .kp-cv-section > h2 {
   font-family: var(--kp-mono);
   font-size: 0.88rem;
