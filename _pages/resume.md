@@ -1,7 +1,7 @@
 ---
 layout: page
-permalink: /cv/
-title: CV
+permalink: /resume/
+title: Resume
 description: Education, research, projects and activities. The PDF has the same content on one page.
 nav: true
 nav_order: 4
@@ -9,7 +9,7 @@ nav_order: 4
 
 <!-- Keep this page and assets/pdf/Karthik_Annadurai_CV.pdf in sync when either changes. -->
 
-<p class="kp-cv-download"><a href="{{ '/assets/pdf/Karthik_Annadurai_CV.pdf' | relative_url }}" download>Download PDF</a><span>Updated December 2026</span></p>
+<p class="kp-cv-download"><a href="{{ '/assets/pdf/Karthik_Annadurai_CV.pdf' | relative_url }}" download="Karthik_Annadurai_Resume.pdf">Download PDF</a><span>Updated December 2026</span></p>
 
 <p class="kp-cv-summary">Computer science student who builds AI coding tools and tests them rigorously: sole author of a pre-registered study under review at an ICSE workshop, open-source contributor to Cognizant AI Lab, and builder of full-stack and LLM apps hardened against attack tests.</p>
 
