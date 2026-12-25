@@ -181,7 +181,7 @@ I had planned to add the honesty cue only if at least 4 of the 20 placebo runs c
 
 ## What this does and doesn’t show
 
-On these tasks, the detectors noticing an evaluation message told me nothing about whether OLMo would behave differently. I can’t say that evaluation awareness never changes behavior. The intervals above still allow changes of 10 to 35 points, and I tested one compressed model with its thinking capped.
+On these tasks, the detectors noticing an evaluation message told me nothing about whether OLMo would behave differently. I can’t say that evaluation awareness never changes behavior. The intervals above still allow drops of 10 to 35 points, and I tested one compressed model with its thinking capped.
 
 I also never got to the question I started with, which was whether a detector can predict the tasks where a cue changes behavior. That needs a cue that works, and I didn’t find one.
 
