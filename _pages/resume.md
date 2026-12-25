@@ -1,7 +1,7 @@
 ---
 layout: page
-permalink: /cv/
-title: CV
+permalink: /resume/
+title: Resume
 description: Education, research, projects and activities. The PDF has the same content on one page.
 nav: true
 nav_order: 4
@@ -9,9 +9,9 @@ nav_order: 4
 
 <!-- Keep this page and assets/pdf/Karthik_Annadurai_CV.pdf in sync when either changes. -->
 
-<p class="kp-cv-download"><a href="{{ '/assets/pdf/Karthik_Annadurai_CV.pdf' | relative_url }}" download>Download PDF</a><span>Updated December 2026</span></p>
+<p class="kp-cv-download"><a href="{{ '/assets/pdf/Karthik_Annadurai_CV.pdf' | relative_url }}" download="Karthik_Annadurai_Resume.pdf">Download PDF</a><span>Updated December 2026</span></p>
 
-<p class="kp-cv-summary">Computer science student who builds AI coding tools and tests them rigorously: sole author of a pre-registered study under review at an ICSE workshop, open-source contributor to Cognizant AI Lab, and builder of full-stack and LLM apps hardened against attack tests.</p>
+<p class="kp-cv-summary">Computer science student who builds AI coding tools and tests them rigorously: sole author of a pre-registered study of security skills for coding agents, open-source contributor to Cognizant AI Lab, and builder of full-stack and LLM apps hardened against attack tests.</p>
 
 <section class="kp-cv-section">
 <h2>Education</h2>
@@ -25,7 +25,7 @@ nav_order: 4
 <h2>Research</h2>
 <div class="kp-cv-entry">
 <div class="kp-cv-head"><h3>Research paper: Does a Security Skill Beat a One-Line Reminder? A Blinded, Pre-Registered Test of Agent Skill Files for Safer AI-Generated Code</h3><span class="kp-cv-date">Nov 2026</span></div>
-<p class="kp-cv-meta">Sole author · Under review, AGENT 2027 (ICSE workshop) · Preprint: <a href="https://doi.org/10.5281/zenodo.24042353">Zenodo</a> · <a href="https://github.com/Karthwox/agent-skill-security-study">code</a> · <a href="https://doi.org/10.5281/zenodo.23498723">replication data</a></p>
+<p class="kp-cv-meta">Sole author · Preprint: <a href="https://doi.org/10.5281/zenodo.24042353">Zenodo</a> · <a href="https://github.com/Karthwox/agent-skill-security-study">code</a> · <a href="https://doi.org/10.5281/zenodo.23498723">replication data</a></p>
 <ul>
 <li>Pre-registered, blind-graded five-condition study of coding agents building web apps, including a placebo prompt.</li>
 <li>Security content, not length, drove the gains: the reminder and skills (mine and a public skill) cut critical failures, the placebo did not, and the skills showed no detectable edge over the reminder at higher token cost.</li>
