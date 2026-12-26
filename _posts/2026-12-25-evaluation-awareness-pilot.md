@@ -20,6 +20,8 @@ However, one sentence in the task did change it. When I told OLMo it could repor
 
 The samples are small: one model, up to 29 tasks, and 18 to 82 runs per condition. A moderate effect could still be hiding in them. I’m publishing the result with the tool I built to measure it, because I believe the design could still work. I just didn’t find the right pair of model and cue.
 
+I also wrote [a shorter version on LessWrong](https://www.lesswrong.com/posts/Au3fzGamFxLe5H7P3/a-fork-based-design-for-grading-evaluation-awareness). Comments and corrections are welcome there.
+
 ## Why I built a fork harness
 
 Models sometimes notice when they are being evaluated, and there are detectors that try to catch it. A detector can tell an evaluation prompt from an ordinary one and still say nothing about what the model will do next. I wanted to grade detectors against behavior: does the score move most where the model’s behavior moves most?
